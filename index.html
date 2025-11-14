@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>친환경 건축 퀴즈 웹앱</title>
+<style>
+  body { margin:0; font-family: Arial, sans-serif; background-color: #f8fafc; }
+  .container { display: flex; flex-direction: column; height: 100vh; }
+  .main { display: flex; flex: 1; }
+  .left, .right { padding: 16px; overflow-auto: auto; }
+  .left { flex: 2; background-color: #dff4e0; display: flex; align-items: center; justify-content: center; border-right: 1px solid #ccc; }
+  .right { flex: 1; background-color: #fff; }
+  .quiz-card { margin-bottom: 12px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; background: #fdfdfd; }
+  .quiz-card h4 { margin: 0 0 6px 0; }
+  .quiz-card button { margin-top: 6px; padding: 6px 12px; border: none; border-radius: 4px; background: #38b000; color: #fff; cursor: pointer; }
+  .quiz-card button:hover { background: #2d8f00; }
+  .result { margin-top: 12px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="main">
+    <div class="left">
+      <div>VR 장면 대신 퀴즈 중심 안내 화면입니다.</div>
+    </div>
+    <div class="right">
+      <h3>친환경 건축 퀴즈</h3>
+      <div id="quiz-container"></div>
+      <div id="score" class="result">점수: 0</div>
+    </div>
+  </div>
+</div>
+<script>
+const quizzes = [
+  { question: '태양광 패널은 어느 방향이 가장 효율적인가요?', options: ['북향', '남향', '동향', '서향'], answer: 1 },
+  { question: '단열재를 강화하면 어떤 효과가 있나요?', options: ['미관 향상', '에너지 절감', '건물 높이 증가', '채광 감소'], answer: 1 },
+  { question: '재활용 자재를 사용하면 무엇을 줄일 수 있나요?', options: ['건물 비용', '탄소발자국', '창문 수', '전기 사용량'], answer: 1 },
+  { question: '창문 위치를 조정하면 무엇을 최적화할 수 있나요?', options: ['채광과 환기', '주차 공간', '엘리베이터 수', '건물 색상'], answer: 0 }
+];
+let currentQuiz = 0;
+let score = 0;
+
+function showQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  if (currentQuiz >= quizzes.length) {
+    container.innerHTML = `<div>퀴즈 완료! 최종 점수: ${score}</div>`;
+    return;
+  }
+  const quiz = quizzes[currentQuiz];
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  const q = document.createElement('h4');
+  q.textContent = quiz.question;
+  card.appendChild(q);
+  quiz.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.onclick = () => { if(idx === quiz.answer) score += 10; currentQuiz++; showQuiz(); document.getElementById('score').textContent = '점수: '+score; };
+    card.appendChild(btn);
+  });
+  container.appendChild(card);
+}
+
+showQuiz();
+</script>
+</body>
+</html>
